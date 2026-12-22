@@ -11,4 +11,10 @@ test("Home Page", async ({ page,context }) => {
   await homePage.verifyCheckBox();
   await homePage.verifySwitchWindow();
   await homePage.verifySwitchTab();
+  await homePage.verifyAlert();
+  await homePage.verifyProductTable();
+  await homePage.verifyFixedTable();
+  await homePage.verifyHideFeature();
+  await homePage.verifyMouseHover();
+  await homePage.verifyFrame();
 });
