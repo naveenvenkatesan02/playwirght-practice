@@ -1,4 +1,10 @@
-import { Page, Locator, expect, BrowserContext, FrameLocator } from "@playwright/test";
+import {
+  Page,
+  Locator,
+  expect,
+  BrowserContext,
+  FrameLocator,
+} from "@playwright/test";
 
 export class HomePage {
   readonly page: Page;
@@ -19,7 +25,7 @@ export class HomePage {
   readonly totalNumberTxt: Locator;
   readonly hideBtn: Locator;
   readonly hiddenTxtBox: Locator;
-  readonly showBtn : Locator;
+  readonly showBtn: Locator;
   readonly mouseHover: Locator;
   readonly mouseHoverReloadOpt: Locator;
   readonly iframe: FrameLocator;
@@ -108,7 +114,7 @@ export class HomePage {
       expect(alertTxt).toContain(enteredTxt);
       await dialog.accept();
     });
-     await this.alertBtn.click();
+    await this.alertBtn.click();
 
     this.page.once("dialog", async (dialog) => {
       await dialog.dismiss();
@@ -116,39 +122,42 @@ export class HomePage {
     await this.confirmBtn.click();
   }
 
-  async verifyProductTable(){
+  async verifyProductTable() {
     const rows = await this.productTable.count();
-    for(let i=1;i < rows;i++){
-        const columns = await this.productTable.nth(i).locator("td").allTextContents();
-        console.log(columns);
+    for (let i = 1; i < rows; i++) {
+      const columns = await this.productTable
+        .nth(i)
+        .locator("td")
+        .allTextContents();
+      console.log(columns);
     }
   }
 
-  async verifyFixedTable(){
+  async verifyFixedTable() {
     const totalRows = await this.fixedTable.count();
     const numbers = (await this.fixedTable.allTextContents()).map(Number);
     let count = 0;
-    for(let i=0;i<totalRows;i++){
-       // const columns = (await this.fixedTable.nth(i).allTextContents()).map(Number);
-       count=count+numbers[i];
+    for (let i = 0; i < totalRows; i++) {
+      // const columns = (await this.fixedTable.nth(i).allTextContents()).map(Number);
+      count = count + numbers[i];
     }
     await expect(this.totalNumberTxt).toContainText(count.toString());
   }
 
-  async verifyHideFeature(){
-   await this.hideBtn.click();
-   await expect(this.hiddenTxtBox).toBeHidden();
-   await this.showBtn.click();
-   await expect(this.hiddenTxtBox).toBeVisible();
+  async verifyHideFeature() {
+    await this.hideBtn.click();
+    await expect(this.hiddenTxtBox).toBeHidden();
+    await this.showBtn.click();
+    await expect(this.hiddenTxtBox).toBeVisible();
   }
 
-  async verifyMouseHover(){
+  async verifyMouseHover() {
     await this.mouseHover.hover();
-    await this.mouseHoverReloadOpt.filter({hasText:"Reload"}).click();
+    await this.mouseHoverReloadOpt.filter({ hasText: "Reload" }).click();
   }
 
-  async verifyFrame(){
+  async verifyFrame() {
     const headerTxt = await this.iframe.locator(this.frameHeader).textContent();
-     expect(headerTxt).toContain("QA Career");
+    expect(headerTxt).toContain("QA Career");
   }
 }
